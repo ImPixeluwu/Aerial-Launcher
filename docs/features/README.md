@@ -21,8 +21,8 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
     Ciensprog, que van con "Create a merge commit" (§9).
 - **Inventario:** PR ImPixeluwu/Aerial-Launcher#3.
 - **Catálogo de esquemas:** PR ImPixeluwu/Aerial-Launcher#4.
-- **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.002 (en
-  preparación; la primera con Ciensprog 1.13.0). Esquema de versiones en §9.
+- **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.002
+  (publicada el 2026-12-06; la primera con Ciensprog 1.13.0). Esquema de versiones en §9.
 - Objetivo: reimplementar en Aerial funciones que tiene GLOW Launcher 5.0.4
   (código cerrado, app Tauri) a partir de su **comportamiento**.
 
