@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.13.2002 — 2026-12-06
+
+Community release maintained by [Pixel](https://github.com/ImPixeluwu). This
+fork is now in sync with
+[Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher)
+1.13.0. Fork releases use their own numbers so they never clash with the
+original project's. If you installed the withdrawn 1.13.002 build, which did not
+start, installing this version fixes it.
+
+### From Ciensprog 1.13.0
+
+- **Games Launcher:** launch your other Epic games from Aerial, with extra
+  library folders.
+- **Appearance settings:** themes, accent colors, and the order of the sidebar
+  sections.
+- **Japanese translation**, and the new features translated in every language.
+- **Epic Games Launcher v2:** Fortnite launches correctly on the new launcher.
+- **Fixes:** automation keeps running after a failed request; saving App
+  Settings no longer turns Auto Daily Quests back on; the Exchange Code login
+  no longer hangs; display names are no longer lost; free llama detection
+  works again; every request to Epic times out after 30 seconds instead of
+  waiting forever.
+- **Alerts:** world info is requested with a logged-in account, trying up to
+  three accounts. This replaces the 1.12.4 fix.
+- Unlock SSD Rewards is hidden in the menu by default.
+
+### Kept from this fork
+
+- Inventory and Schematics pages, the GitHub support link, and update checks
+  against this fork.
+- Kick, Taxi Service, Kick All Party, Leave Party, and their claim-after-leaving
+  options remain temporarily disabled.
+
+Validation: `npm test` (51 tests), lint, a type check with 0 errors (now run by
+CI on every pull request), and packaging pass.
+
 ## 1.13.0 — 2026-10-26
 
 Community release maintained by [Pixel](https://github.com/ImPixeluwu), based on

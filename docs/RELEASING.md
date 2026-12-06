@@ -4,8 +4,9 @@ Release repository: https://github.com/ImPixeluwu/Aerial-Launcher
 
 1. Update `package.json`, the root version in `package-lock.json`, and
    `CHANGELOG.md` with the new version and changes.
-2. Run `npm ci`, `npm run lint`, and `npm run make` on Windows with Node.js
-   22.22.0. Check the packaged app and the features affected by the release.
+2. Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, and
+   `npm run make` on Windows with Node.js 22.22.0. Check the packaged app and
+   the features affected by the release.
 3. Commit the source and push `main` to the fork.
 4. Create a matching tag (for example, `git tag v1.12.5`) and push that tag to
    `origin`. The Release workflow builds the installer and uploads a draft.

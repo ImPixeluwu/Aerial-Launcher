@@ -4,29 +4,32 @@ A Windows launcher for managing Fortnite Save the World accounts, alerts, and re
 This fork is maintained by [Pixel](https://github.com/ImPixeluwu), continuing the
 community release by [Xpert420](https://github.com/FIZZCD). It is based on
 [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher), originally
-based on Potato Launcher. It is maintained independently of the original developer
-and is not affiliated with Epic Games.
+based on Potato Launcher, and is kept in sync with its releases (currently 1.13.0).
+It is maintained independently of the original developer and is not affiliated with
+Epic Games.
 
 **[Download the latest community release](https://github.com/ImPixeluwu/Aerial-Launcher/releases/latest)**
 · **[Report an issue](https://github.com/ImPixeluwu/Aerial-Launcher/issues)**
 · **[Changelog](CHANGELOG.md)**
 
-## Version 1.13.0
+## Version 1.13.2002
 
+- **In sync with Ciensprog 1.13.0:** Games Launcher, Appearance settings (themes,
+  accent colors, sidebar order), Japanese translation, Epic Games Launcher v2
+  support, and fixes for automation, login, and alerts.
 - **Inventory:** browse the campaign backpack, the Ventures backpack, and storage,
   with item details, stats, perks, filters, and sorting.
 - **Schematics:** browse weapon and trap schematics from the campaign profile and
   the collection book, with filters and sorting.
-- Supercharged items and schematics show their real level and power level.
-- Both pages stay responsive with thousands of items.
-- Update notifications and release links point to this fork.
+- Kick, Taxi Service, Kick All Party, and Leave Party remain temporarily disabled.
 
-Item data comes from public game data projects credited on the Credits page. Other
-features are inherited from earlier releases; see the [changelog](CHANGELOG.md).
+Fork releases use their own numbers so they never clash with the original project's.
+Item data comes from public game data projects credited on the Credits page. See the
+[changelog](CHANGELOG.md) for details.
 
 ## Install or update
 
-1. Download `Aerial Launcher-1.13.0 Setup.exe` from this fork's
+1. Download `Aerial.Launcher-1.13.2002.Setup.exe` from this fork's
    [Releases page](https://github.com/ImPixeluwu/Aerial-Launcher/releases).
 2. Close the launcher, then run the installer. The installer is unsigned, so
    Windows may display a publisher or SmartScreen warning.
@@ -49,6 +52,7 @@ git clone https://github.com/ImPixeluwu/Aerial-Launcher.git
 cd Aerial-Launcher
 npm ci
 npm run lint
+npm run typecheck
 npm test
 npm start
 ```
@@ -57,9 +61,8 @@ Run `npm run make` to build the Windows installer. Output is written to
 `out/make/squirrel.windows/x64`. Release maintainers can follow
 [the release guide](docs/RELEASING.md).
 
-The repository currently has inherited TypeScript diagnostics. Lint, unit tests,
-production builds, and targeted runtime checks are used for releases; a clean
-TypeScript check is not claimed.
+Lint and the type check run on every pull request. Unit tests, production builds,
+and targeted runtime checks are also used for releases.
 
 ## Credits and license
 
