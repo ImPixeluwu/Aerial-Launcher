@@ -38,8 +38,8 @@ Después:
 5. Implementa en tu rama de trabajo, creada desde `main`. Esa rama no debe
    llevar la carpeta `docs/features` ni ninguna mención a GLOW en código,
    comentarios, commits o PR.
-6. Verifica como dice la §6 de la guía: npm test, npm run lint, el recuento
-   de tsc (base 410) y npx electron-forge package.
+6. Verifica como dice la §6 de la guía: npm test, npm run lint,
+   npm run typecheck (0 errores) y npx electron-forge package.
 7. Commits en inglés, sin líneas Co-Authored-By ni Claude-Session. No abras PR hasta que te lo
    pida.
 
@@ -85,8 +85,8 @@ Después:
      dependencia), como la cuadrícula de `src/routes/stw-operations/schematics/`.
    - Las acciones modifican la cuenta: pide confirmación en las destructivas
      y masivas, y nunca las ejecutes contra una cuenta real. Las pruebo yo.
-6. Verifica como dice la §6 de la guía: npm test, npm run lint, el recuento
-   de tsc (base 410) y npx electron-forge package. Comprueba la interfaz con
+6. Verifica como dice la §6 de la guía: npm test, npm run lint,
+   npm run typecheck (0 errores) y npx electron-forge package. Comprueba la interfaz con
    el preview de Vite y Chromium (§6), incluida una lista grande generada.
 7. Commits en inglés, sin líneas Co-Authored-By ni Claude-Session. No abras
    PR hasta que te lo pida.
@@ -124,8 +124,8 @@ Después:
 5. Implementa en tu rama de trabajo, creada desde `main`. Esa rama no debe
    llevar la carpeta `docs/features` ni ninguna mención a GLOW en código,
    comentarios, commits o PR.
-6. Verifica como dice la §6 de la guía: npm test, npm run lint, el recuento
-   de tsc (base 410) y npx electron-forge package.
+6. Verifica como dice la §6 de la guía: npm test, npm run lint,
+   npm run typecheck (0 errores) y npx electron-forge package.
 7. Commits en inglés, sin líneas Co-Authored-By ni Claude-Session. No abras PR hasta que te lo
    pida.
 

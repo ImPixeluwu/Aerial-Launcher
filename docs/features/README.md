@@ -7,15 +7,22 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
 ## 1. Contexto
 
 - Repositorio: `ImPixeluwu/aerial-launcher`, fork de `FIZZCD/Aerial-Launcher`
-  (base 1.12.4). Remotos: `origin` (el fork) y `fizzcd` (upstream).
+  (base 1.12.4), sincronizado con el proyecto original de Ciensprog en su
+  1.13.0 (PR ImPixeluwu/Aerial-Launcher#7, §9).
+- Remotos: `origin` (el fork), `fizzcd` (Xpert420, 1.12.4) y `ciensprog`
+  (`Ciensprog/Aerial-Launcher`, el proyecto original). Una sesión nueva solo
+  tiene `origin`; los demás se añaden a mano (§9).
 - **Documentación (esta rama):** `notes/features`. Nunca se fusiona en
   `main`, para que el código público no contenga notas sobre GLOW.
 - **Código:**
   - Cada función va en su propia rama, creada desde `main`.
   - Cada rama se cierra con un PR que solo incluye código.
-  - Se fusiona con "Squash and merge".
+  - Se fusiona con "Squash and merge", salvo las sincronizaciones con
+    Ciensprog, que van con "Create a merge commit" (§9).
 - **Inventario:** PR ImPixeluwu/Aerial-Launcher#3.
 - **Catálogo de esquemas:** PR ImPixeluwu/Aerial-Launcher#4.
+- **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.002 (en
+  preparación; la primera con Ciensprog 1.13.0). Esquema de versiones en §9.
 - Objetivo: reimplementar en Aerial funciones que tiene GLOW Launcher 5.0.4
   (código cerrado, app Tauri) a partir de su **comportamiento**.
 
@@ -36,7 +43,8 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
 6. Las respuestas al usuario van en español.
 7. Mensajes de commit en inglés, **sin líneas `Co-Authored-By` ni `Claude-Session`**. No se abre PR
    salvo que el usuario lo pida.
-8. PR solo de código, sin mencionar a GLOW, fusionado con "Squash and merge".
+8. PR solo de código, sin mencionar a GLOW, fusionado con "Squash and merge"
+   (las sincronizaciones con Ciensprog, con "Create a merge commit", §9).
    Al hacer squash, GitHub añade líneas `Co-authored-by` al mensaje; bórralas
    antes de confirmar.
 
@@ -113,15 +121,17 @@ hay antes de duplicarlo; `friends-party/NOTES.md` incluye una tabla de huecos.
 
 ```
 npm ci                      # Node 22
-npm test                    # vitest; ahora pasan 42 tests
+npm test                    # vitest; ahora pasan 51 tests
 npm run lint
-npx tsc --noEmit -p tsconfig.json 2>&1 | grep -c 'error TS'   # base: 410
+npm run typecheck           # tsc --noEmit: tiene que dar 0 errores
 npx electron-forge package  # comprueba que compilan los tres bundles
 ```
 
-- **`tsc`:** la base de FIZZCD ya trae 410 errores en 20 archivos. La regla es
-  no añadir ninguno: compara el recuento y que no aparezca ningún archivo
-  nuevo.
+- **Tipos:** desde la sincronización con Ciensprog 1.13.0 (TypeScript 5.6)
+  el proyecto no tiene ningún error de tipos; los 410 heredados del código
+  original desaparecieron. La CI (`.github/workflows/ci.yml`) pasa lint y
+  `npm run typecheck` en cada PR y en cada push a `main`, así que un solo
+  error la pone en rojo. Los tests no están en la CI: ejecútalos a mano.
 - **Listas grandes:** las cuentas veteranas tienen miles de objetos,
   esquemas o amigos. Pintarlos todos congela la ventana (2.000 esquemas:
   0,6–2,8 s por clic). Virtualiza con `@tanstack/react-virtual` (ya es
@@ -170,3 +180,52 @@ los loadouts de la comunidad (`/api/glow/community-loadouts`).
 ## 8. Mensaje para abrir una sesión nueva
 
 Los mensajes completos de cada función están en `docs/features/PROMPTS.md`.
+
+## 9. Sincronizar con Ciensprog y versiones del fork
+
+**Cuándo:** cuando Ciensprog publique una versión nueva. La 1.13.0 se trajo en
+ImPixeluwu/Aerial-Launcher#7.
+
+**Cómo:**
+
+1. Añade el remoto sin tags: `git remote add ciensprog
+   https://github.com/Ciensprog/Aerial-Launcher.git` y
+   `git fetch --no-tags ciensprog main`. Los dos repositorios tienen un tag
+   `v1.13.0` distinto (el del fork apunta a `23bc961`): nunca subas tags de
+   Ciensprog a `origin`.
+2. En una rama nueva desde `main`, `git merge ciensprog/main`. Gracias al
+   merge commit del PR #7, solo entran sus commits nuevos.
+3. Al resolver conflictos, conserva lo propio del fork:
+   - `repository.url` de `package.json` y `repositoryPath` en
+     `src/services/config/repository.ts` (las actualizaciones se buscan en
+     el fork; la versión de Ciensprog usa su propio repositorio).
+   - Los flags de `src/config/constants/feature-availability.ts`
+     (`partyKick`, `partyLeave`, `taxiService` en `false`) y sus
+     comprobaciones en la automatización.
+   - El enlace de soporte a las issues de GitHub y las entradas de Inventario
+     y Esquemas en `src/components/menu/sidebar.tsx`.
+   - El workflow de release del fork (comprobación del tag, Node 22.22.0).
+   - Descripción, versión y contribuidores de `package.json`.
+   - El lockfile se regenera con `npm install`, nunca a mano.
+4. Verifica como en §6 y comprueba que los archivos que solo cambió el fork
+   quedan igual que en `main`.
+5. PR fusionado con **"Create a merge commit"**, nunca con squash: con squash,
+   la siguiente sincronización vuelve a chocar con los mismos conflictos. Sus
+   commits entran con sus autores y mensajes (incluidas sus líneas
+   `Co-authored-by`, que son suyas).
+
+**Versiones del fork** [DECISIÓN del usuario]: para no chocar con los números
+de Ciensprog (1.14, 1.15…), las releases del fork siguen la serie `1.13.0xx`
+(la primera tras la sincronización es `1.13.002`).
+
+- `1.13.002` no es semver válido (no admite ceros a la izquierda). npm,
+  `electron-forge package` y el aviso de actualización de la app (compara el
+  tag como texto) la aceptan. El instalador lo genera Squirrel con NuGet 2.8,
+  que conserva la versión tal cual; no se pudo comprobar en Linux, así que
+  revisa el workflow de release.
+- Para cualquier herramienta que compare números, `1.13.002` equivale a
+  `1.13.2`.
+
+**Parches archivados:** los de Homebase y Amigos y grupo se hicieron antes de
+la sincronización. Ciensprog reorganizó el menú lateral y los ajustes, así que
+probablemente haya que adaptarlos al retomarlos.
