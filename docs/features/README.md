@@ -21,8 +21,9 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
     Ciensprog, que van con "Create a merge commit" (§9).
 - **Inventario:** PR ImPixeluwu/Aerial-Launcher#3.
 - **Catálogo de esquemas:** PR ImPixeluwu/Aerial-Launcher#4.
-- **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.002
-  (publicada el 2026-12-06; la primera con Ciensprog 1.13.0). Esquema de versiones en §9.
+- **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.2002 (la
+  primera con Ciensprog 1.13.0; sustituye a la 1.13.002, retirada porque no
+  abría). Esquema de versiones en §9.
 - Objetivo: reimplementar en Aerial funciones que tiene GLOW Launcher 5.0.4
   (código cerrado, app Tauri) a partir de su **comportamiento**.
 
@@ -215,16 +216,18 @@ ImPixeluwu/Aerial-Launcher#7.
    `Co-authored-by`, que son suyas).
 
 **Versiones del fork** [DECISIÓN del usuario]: para no chocar con los números
-de Ciensprog (1.14, 1.15…), las releases del fork siguen la serie `1.13.0xx`
-(la primera tras la sincronización es `1.13.002`).
+de Ciensprog (1.14, 1.15…), el fork usa sus propios números, con un "002" como
+firma del usuario. La primera tras la sincronización es `1.13.2002`.
 
-- `1.13.002` no es semver válido (no admite ceros a la izquierda). npm,
-  `electron-forge package` y el aviso de actualización de la app (compara el
-  tag como texto) la aceptan. El instalador lo genera Squirrel con NuGet 2.8,
-  que conserva la versión tal cual; no se pudo comprobar en Linux, así que
-  revisa el workflow de release.
-- Para cualquier herramienta que compare números, `1.13.002` equivale a
-  `1.13.2`.
+- **La versión tiene que ser semver válido.** Se publicó `1.13.002` y la app
+  instalada no abría: el lanzador de Squirrel interpreta como semver el nombre
+  de la carpeta `app-<versión>` y descarta las versiones inválidas (`002` tiene
+  ceros a la izquierda). npm, `electron-forge package`, NuGet y el workflow de
+  release la aceptaron, así que ningún paso automático lo detecta: comprueba
+  antes con `node -e "console.log(require('semver').valid('X.Y.Z'))"`.
+- La release `1.13.002` se retiró y se sustituyó por `1.13.2002`, que es
+  válida y mayor que `1.13.0`. Quien instaló la `1.13.002` la arregla
+  instalando la `1.13.2002`.
 
 **Parches archivados:** los de Homebase y Amigos y grupo se hicieron antes de
 la sincronización. Ciensprog reorganizó el menú lateral y los ajustes, así que
