@@ -1,5 +1,69 @@
 # Changelog
 
+## 1.14.2 — 2026-12-11
+
+Community release maintained by [Pixel](https://github.com/ImPixeluwu). This
+fork is now in sync with
+[Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher)
+1.14.2. From this release on, it uses the same version numbers as the original
+project. Installing 1.14.2 updates 1.13.2002 normally.
+
+**After updating:** Auto Daily Quests moved from the Save Quests page to the
+Daily Quests page as Auto-Daily, and it starts turned off. To keep claiming
+daily quests automatically, open Daily Quests, select your accounts or tags,
+and turn on Auto-Daily.
+
+### From Ciensprog 1.14.0 to 1.14.2
+
+- **Automation:** Auto-Kick was reworked, and its page is now called
+  Automation.
+  - It triggers when a mission ends, and kick and claim work independently.
+  - A Helper account, kept connected while the launcher runs, takes your
+    accounts out of their missions.
+  - New buttons turn Kick, Claim, and Transfer mats on or off for every
+    account at once.
+  - An option, on by default, skips the Battle Royale XP screen after claiming.
+- **Party:**
+  - A new Leave Mission card.
+  - Leave Party now only leaves the party.
+  - The invite card has its own sender account and tags.
+  - The Claim Rewards card was removed, because auto-claim covers it.
+- **Taxi Service** works with Epic's current party system. Taxis show as online
+  and leave the party once matchmaking finishes. Use only new accounts as
+  taxis.
+- **Daily Quests:**
+  - See and replace the daily quests of the selected accounts.
+  - Auto-Daily claims them at the daily reset.
+  - Auto-Replace swaps the quests you don't want.
+  - The other quests are pinned in game.
+- **New sections**, each of which can be shown or hidden from the sidebar
+  settings:
+  - STW Shop: event and weekly items, X-Ray and event llamas, bulk buying, and
+    opening llamas.
+  - Custom Status.
+  - Friends Management (read-only).
+  - Account Inspector (Advanced Mode).
+- **Home:** a wider layout, with missions in up to three columns and new
+  widgets.
+- **Smaller installer:** lighter images, bundled dependencies, and only the
+  Chromium languages the app uses.
+- **Other:**
+  - Updated to Electron 45, React 19, and Tailwind CSS 4.
+  - Game version detection falls back to `LauncherInstalled.dat`.
+  - Info tips show above the sidebar.
+  - Every language has the new texts.
+
+### Kept from this fork
+
+- Inventory and Schematics pages, the GitHub support link, and update checks
+  against this fork.
+- Kick, Taxi Service, Kick All Party, and Leave Party are available again, with
+  Ciensprog's reworked versions. The switches that disabled them in 1.12.4 were
+  removed.
+
+Validation: `npm test` (51 tests), lint, a type check with 0 errors, and
+packaging pass.
+
 ## 1.13.2002 — 2026-12-06
 
 Community release maintained by [Pixel](https://github.com/ImPixeluwu). This

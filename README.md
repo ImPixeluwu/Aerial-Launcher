@@ -4,7 +4,7 @@ A Windows launcher for managing Fortnite Save the World accounts, alerts, and re
 This fork is maintained by [Pixel](https://github.com/ImPixeluwu), continuing the
 community release by [Xpert420](https://github.com/FIZZCD). It is based on
 [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher), originally
-based on Potato Launcher, and is kept in sync with its releases (currently 1.13.0).
+based on Potato Launcher, and is kept in sync with its releases (currently 1.14.2).
 It is maintained independently of the original developer and is not affiliated with
 Epic Games.
 
@@ -12,24 +12,31 @@ Epic Games.
 · **[Report an issue](https://github.com/ImPixeluwu/Aerial-Launcher/issues)**
 · **[Changelog](CHANGELOG.md)**
 
-## Version 1.13.2002
+## Version 1.14.2
 
-- **In sync with Ciensprog 1.13.0:** Games Launcher, Appearance settings (themes,
-  accent colors, sidebar order), Japanese translation, Epic Games Launcher v2
-  support, and fixes for automation, login, and alerts.
+- **In sync with Ciensprog 1.14.2:**
+  - Automation, a reworked Auto-Kick with a Helper account.
+  - A Leave Mission card.
+  - Taxi Service on Epic's current party system.
+  - Daily Quests automation.
+  - STW Shop, Custom Status, Friends Management, and Account Inspector.
+  - A smaller installer.
+- **Kick, Taxi Service, Kick All Party, and Leave Party** are available again.
 - **Inventory:** browse the campaign backpack, the Ventures backpack, and storage,
   with item details, stats, perks, filters, and sorting.
 - **Schematics:** browse weapon and trap schematics from the campaign profile and
   the collection book, with filters and sorting.
-- Kick, Taxi Service, Kick All Party, and Leave Party remain temporarily disabled.
 
-Fork releases use their own numbers so they never clash with the original project's.
-Item data comes from public game data projects credited on the Credits page. See the
+If you used Auto Daily Quests, it is now Auto-Daily on the Daily Quests page, and it
+starts turned off. Turn it on there after updating.
+
+Fork releases use the same version numbers as the original project. Item data comes
+from public game data projects credited on the Credits page. See the
 [changelog](CHANGELOG.md) for details.
 
 ## Install or update
 
-1. Download `Aerial.Launcher-1.13.2002.Setup.exe` from this fork's
+1. Download `Aerial.Launcher-1.14.2.Setup.exe` from this fork's
    [Releases page](https://github.com/ImPixeluwu/Aerial-Launcher/releases).
 2. Close the launcher, then run the installer. The installer is unsigned, so
    Windows may display a publisher or SmartScreen warning.

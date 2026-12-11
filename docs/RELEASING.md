@@ -2,14 +2,19 @@
 
 Release repository: https://github.com/ImPixeluwu/Aerial-Launcher
 
-1. Update `package.json`, the root version in `package-lock.json`, and
-   `CHANGELOG.md` with the new version and changes.
+1. Releases normally use the version of the Ciensprog release this fork is in
+   sync with (for example, `1.14.2`). The sync already sets it in
+   `package.json` and `package-lock.json`. The version must be valid semver,
+   with no leading zeros, or the installed app does not start. Add the changes
+   to `CHANGELOG.md`, and update the version and installer name in `README.md`.
 2. Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, and
    `npm run make` on Windows with Node.js 22.22.0. Check the packaged app and
    the features affected by the release.
 3. Commit the source and push `main` to the fork.
-4. Create a matching tag (for example, `git tag v1.12.5`) and push that tag to
-   `origin`. The Release workflow builds the installer and uploads a draft.
+4. Create a matching tag (for example, `git tag v1.14.2`) and push only that
+   tag (`git push origin v1.14.2`). Never push Ciensprog's tags, because they
+   use the same names. The Release workflow builds the installer and uploads a
+   draft.
 5. Review the workflow result, draft assets, and release notes. Attach SHA-256
    checksums and publish the draft from the fork's Releases page.
 
