@@ -31,6 +31,20 @@ El parche no menciona a GLOW ni incluye `docs/features`.
   código de Aerial que ya funcione.
 - El 2026-10-24, el parche aplicaba sin conflictos sobre `main` (`af0ea86`).
 
+## Cambios en `main` desde entonces
+
+- La sincronización con Ciensprog 1.14.2 (PR ImPixeluwu/Aerial-Launcher#8)
+  quitó `src/config/constants/feature-availability.ts`. El parche lo usa
+  (`stwFeatureAvailability.partyKick`) en `src/kernel/core/party-info.ts` y
+  en `src/routes/stw-operations/party/-party-status.tsx`. Al retomarlo, quita
+  esas comprobaciones.
+- Ciensprog 1.14 trae Friends Management (de solo lectura, en Gestión de
+  cuenta) y Account Inspector, que se solapan con la página de amigos del
+  parche.
+- React, Tailwind, Mantine, zod y zustand cambiaron de versión (§6 de
+  `docs/features/README.md`). Habrá conflictos y errores de tipos que
+  resolver.
+
 ## Cómo recuperarlo
 
 ```

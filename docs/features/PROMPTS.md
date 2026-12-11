@@ -7,11 +7,9 @@ repositorio `ImPixeluwu/aerial-launcher`.
 catálogo de esquemas (PR ImPixeluwu/Aerial-Launcher#4) ya están en `main`. El
 libro de colección se descartó: el catálogo de esquemas ya lo cubre.
 
-Orden sugerido para lo que queda:
-
-1. **Amigos y grupo.**
-2. **Visor de Homebase:** necesita datos de tu cuenta para la parte del
-   escaneo.
+Amigos y grupo y el visor de Homebase también se descartaron (§3 de la
+guía). Sus mensajes se conservan por si se retoman. Si se retoman, el de
+Homebase necesita datos de tu cuenta para la parte del escaneo.
 
 ---
 
@@ -68,12 +66,10 @@ Antes de nada:
 
 Después:
 3. Resuelve conmigo las decisiones de la §5 de NOTES antes de escribir nada.
-   Una de ellas es si se reactivan los flags `partyKick` y `partyLeave` de
-   `src/config/constants/feature-availability.ts`. Antes de proponerlo, mira
-   por qué se desactivaron en el repositorio original: este fork no tiene ese
-   historial. Tráelo con
-   `git fetch https://github.com/FIZZCD/Aerial-Launcher.git` y busca con
-   `git log -S partyKick FETCH_HEAD` (y sus issues o releases si hace falta).
+   Los flags `partyKick` y `partyLeave` ya no existen: desde la 1.14.2, Kick
+   y Leave Party usan el código de Ciensprog. Ciensprog 1.14 trae además
+   Friends Management (de solo lectura) y Account Inspector; mira qué cubren
+   antes de proponer nada.
 4. Escribe `docs/features/friends-party/SPEC.md` siguiendo el modelo
    `docs/features/inventory/SPEC.md`. Haz commit y push **solo a la rama
    `notes/features`** (tienes permiso para esa rama).

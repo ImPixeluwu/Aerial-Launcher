@@ -8,7 +8,7 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
 
 - Repositorio: `ImPixeluwu/aerial-launcher`, fork de `FIZZCD/Aerial-Launcher`
   (base 1.12.4), sincronizado con el proyecto original de Ciensprog en su
-  1.13.0 (PR ImPixeluwu/Aerial-Launcher#7, §9).
+  1.14.2 (PR ImPixeluwu/Aerial-Launcher#8; la 1.13.0 entró con el #7; §9).
 - Remotos: `origin` (el fork), `fizzcd` (Xpert420, 1.12.4) y `ciensprog`
   (`Ciensprog/Aerial-Launcher`, el proyecto original). Una sesión nueva solo
   tiene `origin`; los demás se añaden a mano (§9).
@@ -23,7 +23,8 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
 - **Catálogo de esquemas:** PR ImPixeluwu/Aerial-Launcher#4.
 - **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.2002 (la
   primera con Ciensprog 1.13.0; sustituye a la 1.13.002, retirada porque no
-  abría). Esquema de versiones en §9.
+  abría). Desde la sincronización con 1.14.2, el fork usa los mismos números
+  de versión que Ciensprog (§9).
 - Objetivo: reimplementar en Aerial funciones que tiene GLOW Launcher 5.0.4
   (código cerrado, app Tauri) a partir de su **comportamiento**.
 
@@ -77,7 +78,7 @@ materia prima del SPEC, no el SPEC.
 | Canal IPC | `ElectronAPIEventKeys` en `src/config/constants/main-process.ts`; `ipcMain.handle` en `src/kernel/main.ts` |
 | Puente al renderer | `src/kernel/preload-actions/inventory.ts`, registrado en `src/kernel/preload.ts` |
 | Página | `src/routes/stw-operations/inventory/route.tsx` y `-hooks.ts` |
-| Ruta generada | `src/routeTree.gen.ts`, que se edita a mano porque el proyecto no usa el plugin de Vite del router |
+| Ruta generada | `src/routeTree.gen.ts`. No se edita a mano: se regenera como dice §9 y se sube con el resto del código |
 | Barra lateral | `src/components/menu/sidebar.tsx` y `src/locales/*/sidebar.json` |
 | Menú personalizable | `src/lib/validations/schemas/settings.ts`, `src/state/settings/customizable-menu.ts` y `src/routes/settings/-customizable-menu/-index.tsx` |
 | Textos | `src/locales/{en-US,es-419}/stw-operations/<función>.json`, registrados en `src/locales/resources.ts` |
@@ -90,6 +91,8 @@ Pautas de la implementación del inventario:
   los incluye.
 - Se usa la cuenta activa de la cabecera, y al cambiarla se recarga.
 - Toda la lógica que se pueda probar va en funciones puras de `src/lib/parsers/`.
+- Con zustand 5 (desde 1.14.2), un selector que devuelve un objeto o un array
+  nuevo necesita `useShallow`. Sin él, la página entra en un bucle de renders.
 
 **Aerial ya trae varias funciones relacionadas:** grupo (`stw-operations/party`),
 nombre de la Homebase (`homebase-name`), almacén y XP boosts. Revisa lo que
@@ -122,17 +125,34 @@ hay antes de duplicarlo; `friends-party/NOTES.md` incluye una tabla de huecos.
 
 ```
 npm ci                      # Node 22
-npm test                    # vitest; ahora pasan 51 tests
-npm run lint
+npm test                    # vitest 5; ahora pasan 51 tests
+npm run lint                # ESLint 10, configuración en eslint.config.mjs
 npm run typecheck           # tsc --noEmit: tiene que dar 0 errores
 npx electron-forge package  # comprueba que compilan los tres bundles
 ```
 
-- **Tipos:** desde la sincronización con Ciensprog 1.13.0 (TypeScript 5.6)
-  el proyecto no tiene ningún error de tipos; los 410 heredados del código
-  original desaparecieron. La CI (`.github/workflows/ci.yml`) pasa lint y
-  `npm run typecheck` en cada PR y en cada push a `main`, así que un solo
-  error la pone en rojo. Los tests no están en la CI: ejecútalos a mano.
+- **Versiones desde 1.14.2:** React 19, Tailwind 4, Vite 8, TypeScript 6,
+  ESLint 10, Electron 45, Electron Forge 8, Mantine 9, zod 4 y zustand 5.
+  Los parches archivados y el código anterior a la 1.14.2 pueden necesitar
+  ajustes por esos cambios.
+- **Tipos:** el proyecto no tiene ningún error de tipos desde la
+  sincronización con Ciensprog 1.13.0, y sigue igual con TypeScript 6. Los 410
+  errores heredados del código original desaparecieron. La CI
+  (`.github/workflows/ci.yml`) pasa lint y `npm run typecheck` en cada PR y en
+  cada push a `main`, así que un solo error la pone en rojo. Los tests no
+  están en la CI: ejecútalos a mano.
+- **Tailwind 4:**
+  - En los valores arbitrarios, separa con `_`, nunca con comas:
+    `grid-cols-[auto_1fr]`, no `grid-cols-[auto,1fr]`. Tailwind 3 convertía
+    esa coma en un espacio. Tailwind 4 no lo hace y deja de generar la clase,
+    sin avisar.
+  - Las comas dentro de funciones CSS (`repeat()`, `minmax()`, `rgba()`) sí
+    valen.
+  - Para comprobar si una clase se genera, búscala en
+    `.vite/renderer/main_window/assets/*.css` después de
+    `electron-forge package`.
+  - `src/globals.css` carga `tailwind.config.js` en modo compatible (`@config`)
+    e importa Mantine en `layer(base)`.
 - **Listas grandes:** las cuentas veteranas tienen miles de objetos,
   esquemas o amigos. Pintarlos todos congela la ventana (2.000 esquemas:
   0,6–2,8 s por clic). Virtualiza con `@tanstack/react-virtual` (ya es
@@ -148,7 +168,9 @@ npx electron-forge package  # comprueba que compilan los tres bundles
   propio que monte la página con datos de ejemplo y fotografiarlo con el
   Chromium preinstalado (`/opt/pw-browsers/chromium`). Ese HTML y el script
   van en el scratchpad, nunca en el repositorio. `VITE_DEV_PORT` en
-  `vite.renderer.config.ts` permite fijar el puerto.
+  `vite.renderer.config.ts` permite fijar el puerto. El preview importa
+  `src/globals.css`, que ya trae los estilos de Mantine: no los importes otra
+  vez.
 
 ## 7. Cómo volver a mirar GLOW (solo si los NOTES no bastan)
 
@@ -185,40 +207,74 @@ Los mensajes completos de cada función están en `docs/features/PROMPTS.md`.
 ## 9. Sincronizar con Ciensprog y versiones del fork
 
 **Cuándo:** cuando Ciensprog publique una versión nueva. La 1.13.0 se trajo en
-ImPixeluwu/Aerial-Launcher#7.
+ImPixeluwu/Aerial-Launcher#7 y la 1.14.2 en ImPixeluwu/Aerial-Launcher#8.
 
 **Cómo:**
 
 1. Añade el remoto sin tags: `git remote add ciensprog
    https://github.com/Ciensprog/Aerial-Launcher.git` y
-   `git fetch --no-tags ciensprog main`. Los dos repositorios tienen un tag
-   `v1.13.0` distinto (el del fork apunta a `23bc961`): nunca subas tags de
-   Ciensprog a `origin`.
-2. En una rama nueva desde `main`, `git merge ciensprog/main`. Gracias al
-   merge commit del PR #7, solo entran sus commits nuevos.
+   `git fetch --no-tags ciensprog main`. Los dos repositorios tienen tags con
+   el mismo nombre y distinto contenido: `v1.13.0` (el del fork apunta a
+   `23bc961`) y, como ahora las versiones coinciden, también los que vengan.
+   Nunca subas tags de Ciensprog a `origin`.
+2. En una rama nueva desde `main` (`claude/sync-ciensprog-<versión>`),
+   `git merge ciensprog/main`. Gracias a los merge commits de los PR #7 y #8,
+   solo entran sus commits nuevos.
 3. Al resolver conflictos, conserva lo propio del fork:
    - `repository.url` de `package.json` y `repositoryPath` en
      `src/services/config/repository.ts` (las actualizaciones se buscan en
      el fork; la versión de Ciensprog usa su propio repositorio).
-   - Los flags de `src/config/constants/feature-availability.ts`
-     (`partyKick`, `partyLeave`, `taxiService` en `false`) y sus
-     comprobaciones en la automatización.
+   - En `forge.config.ts`: el repositorio del publisher (`repositoryPath`),
+     el `iconUrl` del instalador (`repositoryRawURL`) y `LICENSE` en
+     `extraResource`.
    - El enlace de soporte a las issues de GitHub y las entradas de Inventario
-     y Esquemas en `src/components/menu/sidebar.tsx`.
+     y Esquemas en `src/components/menu/sidebar.tsx`, y sus canales IPC en
+     `src/kernel/main.ts`.
    - El workflow de release del fork (comprobación del tag, Node 22.22.0).
-   - Descripción, versión y contribuidores de `package.json`.
+   - De `package.json`: descripción, contribuidores, repositorio, el script
+     `test`, `@tanstack/react-virtual` y `vitest`. La **versión** es la de
+     Ciensprog.
    - El lockfile se regenera con `npm install`, nunca a mano.
-4. Verifica como en §6 y comprueba que los archivos que solo cambió el fork
-   quedan igual que en `main`.
+   - `src/routeTree.gen.ts` se regenera (ver abajo), nunca se fusiona a mano.
+   - Los flags de `feature-availability.ts` ya no existen [DECISIÓN del
+     usuario, 1.14.2]: Kick All Party, Leave Party, Auto-Kick y Taxi Service
+     usan el código de Ciensprog tal cual. Aun así, revisa la automatización y
+     el grupo por si Ciensprog los desactiva por su cuenta.
+4. Verifica como en §6. Después, comprueba que los archivos que solo cambió
+   el fork quedan igual que en `main`:
+   - Con `git merge-base`, saca la lista de archivos que cambió cada lado
+     (`git diff --name-only`).
+   - Quita los que tocaron los dos (`comm -23`).
+   - Compara el resto con `git diff --quiet origin/main HEAD -- <archivo>`.
 5. PR fusionado con **"Create a merge commit"**, nunca con squash: con squash,
    la siguiente sincronización vuelve a chocar con los mismos conflictos. Sus
    commits entran con sus autores y mensajes (incluidas sus líneas
    `Co-authored-by`, que son suyas).
 
-**Versiones del fork** [DECISIÓN del usuario]: para no chocar con los números
-de Ciensprog (1.14, 1.15…), el fork usa sus propios números, con un "002" como
-firma del usuario. La primera tras la sincronización es `1.13.2002`.
+**Regenerar `src/routeTree.gen.ts`:** el plugin del router
+(`TanStackRouterVite`, en `getBuildConfig` de `vite.base.config.ts`) lo
+regenera al compilar el proceso principal y el preload. Pero el renderer se
+compila a la vez y puede leer la versión anterior: tras un conflicto o una
+ruta nueva, regenéralo antes desde la raíz del repositorio y súbelo con el
+código:
 
+```
+node -e "const {Generator,getConfig}=require('@tanstack/router-generator');const root=process.cwd();new Generator({config:getConfig({routesDirectory:'./src/routes',generatedRouteTree:'./src/routeTree.gen.ts'},root),root}).run().then(()=>console.log('ok'))"
+```
+
+El aviso de `replaceRouteChunk` es inofensivo. Si el archivo ya está al día,
+no cambia nada.
+
+**Versiones del fork** [DECISIÓN del usuario, 1.14.2]: el fork usa los mismos
+números de versión que Ciensprog. Así se retira el esquema anterior, que
+añadía un "002" como firma del usuario (`1.13.2002`).
+
+- La 1.14.2 es mayor que la 1.13.2002, así que las instalaciones se
+  actualizan con normalidad.
+- Cada release del fork crea su propio tag (`v1.14.2`) sobre su commit.
+- Una release propia entre dos versiones de Ciensprog no tiene número
+  decidido; pregúntale al usuario. Con números compartidos, cualquier número
+  puede chocar con la siguiente versión de Ciensprog.
 - **La versión tiene que ser semver válido.** Se publicó `1.13.002` y la app
   instalada no abría: el lanzador de Squirrel interpreta como semver el nombre
   de la carpeta `app-<versión>` y descarta las versiones inválidas (`002` tiene
@@ -227,8 +283,12 @@ firma del usuario. La primera tras la sincronización es `1.13.2002`.
   antes con `node -e "console.log(require('semver').valid('X.Y.Z'))"`.
 - La release `1.13.002` se retiró y se sustituyó por `1.13.2002`, que es
   válida y mayor que `1.13.0`. Quien instaló la `1.13.002` la arregla
-  instalando la `1.13.2002`.
+  instalando a mano una versión válida (la `1.13.2002` o una posterior).
 
-**Parches archivados:** los de Homebase y Amigos y grupo se hicieron antes de
-la sincronización. Ciensprog reorganizó el menú lateral y los ajustes, así que
-probablemente haya que adaptarlos al retomarlos.
+**Parches archivados:** los de Homebase y Amigos y grupo se hicieron sobre la
+1.12.4, y habrá que adaptarlos al retomarlos:
+
+- Ciensprog reorganizó el menú lateral y los ajustes en la 1.13.0.
+- La 1.14.2 cambió de versión React, Tailwind, Mantine, zod y zustand (§6).
+- Ciensprog 1.14 trae Friends Management (de solo lectura) y Account
+  Inspector, que se solapan con Amigos y grupo.
