@@ -232,7 +232,7 @@ export function ItemDetailDialog({
                     </section>
                   )}
 
-                  <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-sm">
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                     {detail.rows.map(([label, value]) => (
                       <div
                         key={label}

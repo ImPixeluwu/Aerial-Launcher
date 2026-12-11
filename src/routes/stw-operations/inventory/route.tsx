@@ -227,7 +227,7 @@ function Content() {
       </div>
 
       {/* One row per filter, so a wider counter only wraps its own row */}
-      <div className="grid grid-cols-[auto,1fr] items-center gap-x-3 gap-y-2">
+      <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2">
         <FilterLabel>{t("inventory.filter.category")}</FilterLabel>
         <ToggleGroup
           type="multiple"
