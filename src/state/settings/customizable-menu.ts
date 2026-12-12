@@ -60,7 +60,12 @@ export const customizableMenuSettingsRelations: Record<
     'epicGamesSettings',
     'eula',
   ],
-  advancedMode: ['matchmakingTrack', 'worldInfo', 'accountInspector'],
+  advancedMode: [
+    'matchmakingTrack',
+    'worldInfo',
+    'accountInspector',
+    'keyboardBindings',
+  ],
   myAccounts: [
     'authorizationCode',
     'exchangeCode',
