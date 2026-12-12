@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.14.3 — 2026-12-12
+
+Community release maintained by [Pixel](https://github.com/ImPixeluwu), in sync
+with [Ciensprog/Aerial-Launcher](https://github.com/Ciensprog/Aerial-Launcher)
+1.14.3.
+
+### From Ciensprog 1.14.3
+
+- **V-Bucks Grind** replaces the Daily Quests page. Auto-Daily and Auto-Replace
+  stay there.
+  - Daily progress per account and overall.
+  - A compact grid of account tiles that can be copied as an image.
+  - A Founders-only filter, and a button that hides names for screenshots.
+- **Party:** the 1.13 layout is back, with the Claim Rewards card.
+- **Keyboard Binding** (Advanced Mode): global shortcuts for launcher actions,
+  with sound, several accounts per shortcut, and on/off toggles.
+- **Explorer Profiles:** open several Chrome, Edge, or Brave profiles at once,
+  for example for Xbox Cloud Gaming, optionally tiled on the screen.
+- **Friends Management:**
+  - Click a player for details and actions.
+  - Remove, cancel, unblock, accept, or decline all.
+  - A Find player card.
+- **Settings:** remove accounts and check device auths.
+- **STW Operations** sections have a new order.
+- **STW Shop:** balances and the cart are in a top bar, with a Buy all button.
+- **Fixes:**
+  - The Alerts Overview no longer crashes.
+  - Fortnite installed by the new Epic Games Launcher is found.
+
+Validation: `npm test` (51 tests), lint, a type check with 0 errors, and
+packaging pass.
+
 ## 1.14.2 — 2026-12-11
 
 Community release maintained by [Pixel](https://github.com/ImPixeluwu). This
