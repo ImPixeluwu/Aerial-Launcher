@@ -68,8 +68,8 @@ Después:
 3. Resuelve conmigo las decisiones de la §5 de NOTES antes de escribir nada.
    Los flags `partyKick` y `partyLeave` ya no existen: desde la 1.14.2, Kick
    y Leave Party usan el código de Ciensprog. Ciensprog 1.14 trae además
-   Friends Management (de solo lectura) y Account Inspector; mira qué cubren
-   antes de proponer nada.
+   Friends Management (con acciones y buscador desde la 1.14.3) y Account
+   Inspector; mira qué cubren antes de proponer nada.
 4. Escribe `docs/features/friends-party/SPEC.md` siguiendo el modelo
    `docs/features/inventory/SPEC.md`. Haz commit y push **solo a la rama
    `notes/features`** (tienes permiso para esa rama).

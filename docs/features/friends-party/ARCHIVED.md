@@ -38,9 +38,10 @@ El parche no menciona a GLOW ni incluye `docs/features`.
   (`stwFeatureAvailability.partyKick`) en `src/kernel/core/party-info.ts` y
   en `src/routes/stw-operations/party/-party-status.tsx`. Al retomarlo, quita
   esas comprobaciones.
-- Ciensprog 1.14 trae Friends Management (de solo lectura, en Gestión de
-  cuenta) y Account Inspector, que se solapan con la página de amigos del
-  parche.
+- Ciensprog 1.14 trae Friends Management (en Gestión de cuenta) y Account
+  Inspector, que se solapan con la página de amigos del parche. En la 1.14.3,
+  Friends Management tiene acciones por amigo, un panel por jugador y un
+  buscador.
 - React, Tailwind, Mantine, zod y zustand cambiaron de versión (§6 de
   `docs/features/README.md`). Habrá conflictos y errores de tipos que
   resolver.

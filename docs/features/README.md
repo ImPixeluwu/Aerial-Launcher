@@ -8,7 +8,8 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
 
 - Repositorio: `ImPixeluwu/aerial-launcher`, fork de `FIZZCD/Aerial-Launcher`
   (base 1.12.4), sincronizado con el proyecto original de Ciensprog en su
-  1.14.2 (PR ImPixeluwu/Aerial-Launcher#8; la 1.13.0 entró con el #7; §9).
+  1.14.3 (PR ImPixeluwu/Aerial-Launcher#9; antes, la 1.14.2 en el #8 y la
+  1.13.0 en el #7; §9).
 - Remotos: `origin` (el fork), `fizzcd` (Xpert420, 1.12.4) y `ciensprog`
   (`Ciensprog/Aerial-Launcher`, el proyecto original). Una sesión nueva solo
   tiene `origin`; los demás se añaden a mano (§9).
@@ -24,7 +25,7 @@ función se desarrolla en su propia sesión; empieza leyendo esto y luego el
 - **Releases del fork:** 1.13.0 (inventario y esquemas) y 1.13.2002 (la
   primera con Ciensprog 1.13.0; sustituye a la 1.13.002, retirada porque no
   abría). Desde la sincronización con 1.14.2, el fork usa los mismos números
-  de versión que Ciensprog (§9).
+  de versión que Ciensprog (§9): 1.14.2 (2026-12-11) y 1.14.3 (2026-12-12).
 - Objetivo: reimplementar en Aerial funciones que tiene GLOW Launcher 5.0.4
   (código cerrado, app Tauri) a partir de su **comportamiento**.
 
@@ -207,7 +208,8 @@ Los mensajes completos de cada función están en `docs/features/PROMPTS.md`.
 ## 9. Sincronizar con Ciensprog y versiones del fork
 
 **Cuándo:** cuando Ciensprog publique una versión nueva. La 1.13.0 se trajo en
-ImPixeluwu/Aerial-Launcher#7 y la 1.14.2 en ImPixeluwu/Aerial-Launcher#8.
+ImPixeluwu/Aerial-Launcher#7, la 1.14.2 en ImPixeluwu/Aerial-Launcher#8 y la
+1.14.3 en ImPixeluwu/Aerial-Launcher#9.
 
 **Cómo:**
 
@@ -218,8 +220,8 @@ ImPixeluwu/Aerial-Launcher#7 y la 1.14.2 en ImPixeluwu/Aerial-Launcher#8.
    `23bc961`) y, como ahora las versiones coinciden, también los que vengan.
    Nunca subas tags de Ciensprog a `origin`.
 2. En una rama nueva desde `main` (`claude/sync-ciensprog-<versión>`),
-   `git merge ciensprog/main`. Gracias a los merge commits de los PR #7 y #8,
-   solo entran sus commits nuevos.
+   `git merge ciensprog/main`. Gracias a los merge commits de las
+   sincronizaciones anteriores (#7, #8, #9), solo entran sus commits nuevos.
 3. Al resolver conflictos, conserva lo propio del fork:
    - `repository.url` de `package.json` y `repositoryPath` en
      `src/services/config/repository.ts` (las actualizaciones se buscan en
@@ -272,6 +274,28 @@ añadía un "002" como firma del usuario (`1.13.2002`).
 - La 1.14.2 es mayor que la 1.13.2002, así que las instalaciones se
   actualizan con normalidad.
 - Cada release del fork crea su propio tag (`v1.14.2`) sobre su commit.
+  Como Ciensprog tiene tags con los mismos nombres, al publicar pasó dos
+  veces que el tag no era el bueno:
+  - **1.14.2:** el tag se creó sobre el merge de la sincronización, antes de
+    subir el commit de la release (README y CHANGELOG).
+  - **1.14.3:** el clon local del usuario tenía los tags de Ciensprog.
+    `git tag v1.14.3` dijo "already exists" y `git push origin v1.14.3` subió
+    el tag anotado de Ciensprog (`9ddc14e`). El workflow de release compiló su
+    código e intentó publicar en su repositorio: encontró su release con
+    archivos del mismo nombre y no subió nada (Electron Forge omite los que ya
+    existen), así que terminó en verde sin escribir.
+  - El usuario ya configuró `git config remote.ciensprog.tagOpt --no-tags`.
+    En las instrucciones de cada release, pide que compruebe
+    `git log -1 --oneline vX.Y.Z` (tiene que mostrar "Release …") antes de
+    subir el tag.
+  - Desde aquí no se puede borrar un tag remoto (el proxy rechaza el push y la
+    API) ni cancelar un workflow (lo bloquea el clasificador): lo hace el
+    usuario con `git push origin :refs/tags/vX.Y.Z` y desde Actions.
+- **Cómo se prepara una release:** el usuario hace el commit
+  ("Release vX.Y.Z") con los textos que se le dan en el chat (entrada del
+  CHANGELOG, cambios del README y notas de la release), sube el tag y publica.
+  Aquí se revisan el tag, el borrador y la release publicada. En las notas, el
+  SHA-256 va sin el prefijo `sha256:` que muestra GitHub.
 - Una release propia entre dos versiones de Ciensprog no tiene número
   decidido; pregúntale al usuario. Con números compartidos, cualquier número
   puede chocar con la siguiente versión de Ciensprog.
@@ -290,5 +314,10 @@ añadía un "002" como firma del usuario (`1.13.2002`).
 
 - Ciensprog reorganizó el menú lateral y los ajustes en la 1.13.0.
 - La 1.14.2 cambió de versión React, Tailwind, Mantine, zod y zustand (§6).
-- Ciensprog 1.14 trae Friends Management (de solo lectura) y Account
-  Inspector, que se solapan con Amigos y grupo.
+- Ciensprog 1.14 trae Friends Management y Account Inspector, que se solapan
+  con Amigos y grupo. Desde la 1.14.3, Friends Management vuelve a tener
+  acciones (una petición a Epic por amigo), un panel por jugador y un
+  buscador de jugadores.
+- En la 1.14.3, la página Daily Quests pasó a llamarse V-Bucks Grind (la ruta
+  sigue siendo `stw-operations/daily-quests`) y Party volvió al diseño de la
+  1.13.
