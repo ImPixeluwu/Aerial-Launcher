@@ -9,7 +9,7 @@
       "taxi-service": "Servicio de Taxi",
       "party": "Grupo",
       "save-quests": "Guardar Progreso (Misiones)",
-      "daily-quests": "Misiones Diarias",
+      "daily-quests": "V-Bucks Grind",
       "homebase-name": "Nombre de la Base",
       "inventory": "Inventario",
       "schematics": "Esquemas",
@@ -39,6 +39,7 @@
     "options": {
       "matchmaking-track": "Emparejamiento",
       "world-info": "Archivos World Info",
+      "keyboard-bindings": "Atajos de teclado",
       "account-inspector": "Inspector de Cuentas"
     }
   },
@@ -61,5 +62,8 @@
     "release": "Versión {{version}}",
     "all-releases": "Todas las Versiones"
   },
-  "current-alerts": "Alertas actuales"
+  "current-alerts": "Alertas actuales",
+  "explorer-profiles": {
+    "title": "Perfiles de Navegador"
+  }
 }
